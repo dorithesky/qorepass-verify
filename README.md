@@ -17,6 +17,15 @@ QoreChain's `pqcVerify` precompile against the key the *chain* holds for the
 issuer's account, so an attacker with the issuer's classical (ECDSA) key — the
 key a quantum computer would recover — still cannot mint a pass.
 
+### Quantum Pass requirements (prize page) — where each one lives
+
+| Requirement | Implementation | Evidence |
+| --- | --- | --- |
+| **Use `create-qorechain-dapp`** | `dapp/` **is** that starter: `npx create-qorechain-dapp dapp --template viem-wagmi --yes`, generator pinned as `create-qorechain-dapp@^0.14.0` in `package.json` (and in `dapp/package.json`), built to `web/dapp/` | `dapp/package.json`, `dapp/package-lock.json`, `dapp/README.md`, <https://dorithesky.github.io/qorepass-verify/web/dapp/> |
+| **Connect QoreX** | the generator's QoreX connector (`@qorechain/qorex-rainbowkit`) and the chain definitions from `@qorechain/evm`; the verifier page detects QoreX with `@qorechain/qorex-types` and reads the account's on-chain ML-DSA-87 status | `dapp/src/wagmi.ts`, `web/dapp/`, `web/` verifier |
+| **Deploy on testnet** | `QorePassRegistry` at `0x312845b8…a88b` on `qorechain-diana` (EVM chain id 9800), deploy block 10810247 | deploy tx `0x834f7228…f231`; `verify.py` checks 1–4 compare the on-chain bytecode to the audited artifact |
+| **Complete one hybrid-signed transaction** | every issuance, check-in and revocation is a native **hybrid** transaction — secp256k1 **plus** ML-DSA-87 over the v2 sign-bytes — 19 of them in the journal, plus 15 EVM-lane transactions | `verify.py` check 9–11: all 34 journaled transactions are on chain with their recorded outcome, and the 6 refusals are transactions |
+
 > **Name note.** This is `dorithesky/qorepass-verify` — a post-quantum pass
 > registry with an on-chain ML-DSA-87 check-in. It is not the other project
 > called "QorePass" that appeared in this track on the same day, and not
@@ -108,7 +117,7 @@ CORS). `dapp/` holds the source; `npm install && npm run build` reproduces
 | Hybrid-signed native transactions | 19: key registration ×3 (2 ML-DSA-87, 1 ML-KEM), EVM-window opens ×6, funding, three archive anchors, the kiosk link, the kiosk check-in, the kiosk's refused attempt |
 | EVM transactions | 15: deploy, issuer registration, 5 passes, 4 check-ins, 1 revoke, 2 forged-pass attempts and 1 duplicate — 6 of them refused on chain (`status: 0`) |
 | Refusals, on chain | `AlreadyCheckedIn`, `PassAlreadyRevoked`, `HolderKeyMismatch`, `BadIssuerSignature`, `PassExists`, and the chain's own *authenticator not permitted for this action* |
-| Tests | **46 Foundry tests + 7 invariants** (128,000 random calls), **100% lines / statements / branches / functions** |
+| Tests | **47 Foundry tests + 7 invariants** (128,000 random calls), **100% lines / statements / branches / functions** |
 | Re-verification | `python verify.py` — **27/27**, no keys; `reverify` runs daily in GitHub Actions |
 
 The refusals are the interesting half. `0x51509055…c173` is an attacker who
@@ -254,7 +263,7 @@ signature made for this registry on this chain cannot be replayed on another.
 ## Tests
 
 ```bash
-cd contracts && forge test        # 46 tests + 7 invariants, ~14s
+cd contracts && forge test        # 47 tests + 7 invariants, ~14s
 forge coverage --report summary --no-match-coverage "test|mocks"
 ```
 
@@ -340,7 +349,7 @@ chain (`verify.py` repeats that comparison for every pass document).
 
 ```
 verify.py             read-only re-verification: 27 checks, no keys
-contracts/            QorePassRegistry.sol, precompile mocks, 46 tests + invariants
+contracts/            QorePassRegistry.sol, precompile mocks, 47 tests + invariants
 qorepass/             Python package: chain (hybrid txs, windows), evm, passes, cli, evidence,
                       sealing (QoreSeal), receipts (QoreSign/SIWQ), kiosk (smart account), mcpread (MCP)
 scripts/              key bootstrap, encoder check, refusal explainer, on-chain features, video
