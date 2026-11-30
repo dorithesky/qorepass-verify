@@ -26,8 +26,8 @@ pip install -r requirements.txt
 python verify.py        # 27 checks, read-only, ~30 s
 ```
 
-`verify.py` compares the deployed bytecode with `contracts/out`, replays all 34
-journal entries against the chain (15 EVM + 19 native), reproduces four
+`verify.py` compares the deployed bytecode with `contracts/out`, replays all 41
+journal entries against the chain (20 EVM + 21 native), reproduces four
 refusals with `eth_call`, verifies every pass document's 4627-byte ML-DSA-87
 signature offline, checks the sealed archive against its anchor memo, verifies
 the three SIWQ receipts against the venue's on-chain key, and reads the kiosk
@@ -40,7 +40,7 @@ signed.
 | --- | --- | --- |
 | Kits | 1 verified (SDK) + 1 declared (create-qorechain-dapp) | 7 used: SDK, create-qorechain-dapp, QoreX, **QoreSeal**, **QoreSign**, **MCP**, **QoreScan** |
 | Features verified on chain | 3 | 6 (+ QoreSeal key & archive, smart-account kiosk key, SIWQ receipts, MCP reads, QoreScan inventory) |
-| Passes | 3 | 5 (`dara-1` admitted through the kiosk key, `eun-1` valid) |
+| Passes | 3 | 5, then 10 (`dara-1` admitted through the kiosk key, `eun-1` valid; `ada-2` … `eun-2` re-issued 2026-11-30 with a 90-day window to 2027-02-28) |
 | Tests | 28 | 47 + 7 invariants, 100% lines/statements/branches/functions |
 | Re-verification | none | `verify.py` 27/27, daily in GitHub Actions |
 | Compliance | none | CBOM + DORA RTS Art. 6 + NIS2 roadmap mappings |
@@ -49,6 +49,6 @@ signed.
 
 `docs/EVIDENCE.md` — regenerated from the chain, not transcribed: contract and
 deploy tx, both accounts, the issuer's registered ML-DSA-87 and ML-KEM-1024
-keys, the five passes and their states, all 34 transactions, the six refusals
+keys, the ten passes and their states, all 41 transactions, the six refusals
 with the contract's own custom errors, and the seven extra rails with their
 anchor transactions.

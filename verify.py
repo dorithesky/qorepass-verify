@@ -11,7 +11,8 @@ artifacts) and says what it compared. Nothing is signed and nothing is sent.
 What it establishes
   * the deployed bytecode is the audited artifact,
   * the registry's recorded state is the state the journal describes
-    (`ada-1`, `chen-1`, `dara-1` checked in; `boram-1` revoked),
+    (`ada-1`, `chen-1`, `dara-1` checked in; `boram-1` revoked; the five
+    `*-2` passes re-issued 2026-11-30 with a 90-day window, all VALID),
   * every transaction in `demo/journal.jsonl` — EVM and native — is on chain,
     with the outcome the journal recorded,
   * the post-quantum gates still refuse, reproduced now by `eth_call`:
@@ -356,7 +357,9 @@ def main() -> int:
     def wrong_holder() -> str:
         doc = next((d for d in docs.values() if state_of(d.pass_id) == "VALID"), None)
         expect(doc is not None, "no pass is still in the VALID state to test with")
-        someone_else = P.from_b64(docs["ada-1"].holder_pubkey)
+        # a key that is genuinely someone else's: a different holder's public key
+        other = next(d for d in docs.values() if d.holder_key_hash != doc.holder_key_hash)
+        someone_else = P.from_b64(other.holder_pubkey)
         data = P.calldata_check_in(bytes.fromhex(doc.pass_id[2:]), someone_else, b"\x00" * 4627)
         got = revert_of(data, admin_evm)
         expect("HolderKeyMismatch" in got, got)

@@ -24,7 +24,7 @@ key a quantum computer would recover — still cannot mint a pass.
 | **Use `create-qorechain-dapp`** | `dapp/` **is** that starter: `npx create-qorechain-dapp dapp --template viem-wagmi --yes`, generator pinned as `create-qorechain-dapp@^0.14.0` in `package.json` (and in `dapp/package.json`), built to `web/dapp/` | `dapp/package.json`, `dapp/package-lock.json`, `dapp/README.md`, <https://dorithesky.github.io/qorepass-verify/web/dapp/> |
 | **Connect QoreX** | the generator's QoreX connector (`@qorechain/qorex-rainbowkit`) and the chain definitions from `@qorechain/evm`; the verifier page detects QoreX with `@qorechain/qorex-types` and reads the account's on-chain ML-DSA-87 status | `dapp/src/wagmi.ts`, `web/dapp/`, `web/` verifier |
 | **Deploy on testnet** | `QorePassRegistry` at `0x312845b8…a88b` on `qorechain-diana` (EVM chain id 9800), deploy block 10810247 | deploy tx `0x834f7228…f231`; `verify.py` checks 1–4 compare the on-chain bytecode to the audited artifact |
-| **Complete one hybrid-signed transaction** | every issuance, check-in and revocation is a native **hybrid** transaction — secp256k1 **plus** ML-DSA-87 over the v2 sign-bytes — 19 of them in the journal, plus 15 EVM-lane transactions | `verify.py` check 9–11: all 34 journaled transactions are on chain with their recorded outcome, and the 6 refusals are transactions |
+| **Complete one hybrid-signed transaction** | every issuance, check-in and revocation is a native **hybrid** transaction — secp256k1 **plus** ML-DSA-87 over the v2 sign-bytes — 21 of them in the journal, plus 20 EVM-lane transactions | `verify.py` check 9–11: all 41 journaled transactions are on chain with their recorded outcome, and the 6 refusals are transactions |
 
 > **Name note.** This is `dorithesky/qorepass-verify` — a post-quantum pass
 > registry with an on-chain ML-DSA-87 check-in. It is not the other project
@@ -53,8 +53,8 @@ checks, and prints what it compared:
 | # | What it establishes |
 | ---: | --- |
 | 1–4 | the REST and EVM endpoints are `qorechain-diana` / 9800, the deployed **bytecode is the audited artifact** (only the two `admin` immutables differ), the deploy transaction created this address |
-| 5–8 | the registry's totals are the journal's actions; **every pass state is what the journal recorded** (`ada-1`, `chen-1`, `dara-1` checked in, `boram-1` revoked, `eun-1` valid); the issuer is the account whose ML-DSA-87 key the chain holds, with `passCount` and `approvalNonce` matching its authorisations; the issuer's **ML-KEM-1024 key** is on chain |
-| 9–11 | all 15 EVM and all 19 native (hybrid-signed) journaled transactions are on chain with their recorded outcome; anchors carry their commitment; the 6 refusals are transactions |
+| 5–8 | the registry's totals are the journal's actions; **every pass state is what the journal recorded** (`ada-1`, `chen-1`, `dara-1` checked in, `boram-1` revoked, `eun-1` valid, and the five `*-2` passes re-issued on 2026-11-30 all valid); the issuer is the account whose ML-DSA-87 key the chain holds, with `passCount` and `approvalNonce` matching its authorisations; the issuer's **ML-KEM-1024 key** is on chain |
+| 9–11 | all 20 EVM and all 21 native (hybrid-signed) journaled transactions are on chain with their recorded outcome; anchors carry their commitment; the 6 refusals are transactions |
 | 12–15 | the gates still refuse, **reproduced now by `eth_call`**: a second check-in (`AlreadyCheckedIn`), a revoked pass (`PassAlreadyRevoked`), another holder's key (`HolderKeyMismatch`), a forged ML-DSA-87 issuer signature (`BadIssuerSignature`) |
 | 16–17 | every pass document's 4627-byte issuer signature verifies **offline**, and the message it signed is byte-for-byte the contract's own `issuePassMessage` view |
 | 18–19 | the sealed issuance archive still hashes to the digest its anchor transaction carries (QoreSeal) |
@@ -112,13 +112,21 @@ CORS). `dapp/` holds the source; `npm install && npm run build` reproduces
 | --- | --- |
 | Registry | `0x312845b8256cafe2ecc8be7addf54f83a836a88b`, admin `qor1m6x0am3atrl4lwyfvgnjn7m3gr20fnvqlktd3n` |
 | Issuer | `qor17as3g4qd04j8tveveqafzwxrqlg6gl257cy3xx` — ML-DSA-87 key registered with proof of possession, then registered as an issuer with its own signature; **ML-KEM-1024 key registered** for QoreSeal |
-| Passes | `ada-1` **checked in**, `chen-1` **checked in**, `dara-1` **checked in through the kiosk key**, `boram-1` **revoked**, `eun-1` **valid** (all documents in `demo/passes/`) |
+| Passes | first batch (2026-11-26, 7-day window): `ada-1` **checked in**, `chen-1` **checked in**, `dara-1` **checked in through the kiosk key**, `boram-1` **revoked**, `eun-1` **valid**. Second batch (2026-11-30, re-issued with a 90-day window to 2027-02-28 so the demo outlives judging): `ada-2` … `eun-2`, **all valid**. All ten documents are in `demo/passes/` |
 | Issuer signatures | 4627-byte ML-DSA-87 signatures, each over a 275-byte message bound to this chain, this contract and a per-issuer nonce |
-| Hybrid-signed native transactions | 19: key registration ×3 (2 ML-DSA-87, 1 ML-KEM), EVM-window opens ×6, funding, three archive anchors, the kiosk link, the kiosk check-in, the kiosk's refused attempt |
-| EVM transactions | 15: deploy, issuer registration, 5 passes, 4 check-ins, 1 revoke, 2 forged-pass attempts and 1 duplicate — 6 of them refused on chain (`status: 0`) |
+| Hybrid-signed native transactions | 21: key registration ×3 (2 ML-DSA-87, 1 ML-KEM), EVM-window opens ×7, funding, four archive anchors, the kiosk link, the kiosk check-in, the kiosk's refused attempt |
+| EVM transactions | 20: deploy, issuer registration, 10 passes, 4 check-ins, 1 revoke, 2 forged-pass attempts and 1 duplicate — 6 of them refused on chain (`status: 0`) |
 | Refusals, on chain | `AlreadyCheckedIn`, `PassAlreadyRevoked`, `HolderKeyMismatch`, `BadIssuerSignature`, `PassExists`, and the chain's own *authenticator not permitted for this action* |
 | Tests | **47 Foundry tests + 7 invariants** (128,000 random calls), **100% lines / statements / branches / functions** |
 | Re-verification | `python verify.py` — **27/27**, no keys; `reverify` runs daily in GitHub Actions |
+
+> **Why ten passes.** The first batch was issued on 2026-11-26 with the CLI's
+> default 7-day window, which closed on 2026-12-04 — before judging
+> (2026-12-06 … 12-15), so every button on the verifier would have read
+> `EXPIRED`. On 2026-11-30 the same five holder keys were re-issued five passes
+> with `--valid-days 90` (to 2027-02-28) under a fresh EVM window; the first
+> batch stays on chain as the record of the check-ins, the revocation and the
+> kiosk admission that `verify.py` reproduces. Nothing was revoked or edited.
 
 The refusals are the interesting half. `0x51509055…c173` is an attacker who
 holds the issuer's classical key, submitting a brand-new pass with a signature
@@ -355,7 +363,7 @@ qorepass/             Python package: chain (hybrid txs, windows), evm, passes, 
 scripts/              key bootstrap, encoder check, refusal explainer, on-chain features, video
 web/index.html        the verifier dashboard (no dependencies, reads the chain over JSON-RPC)
 web/dapp/             the built create-qorechain-dapp + QoreX wallet dApp
-demo/passes/*.json    the five issued pass documents, public fields only
+demo/passes/*.json    the ten issued pass documents (two batches), public fields only
 demo/sealed/          the issuance archive, sealed to the issuer's ML-KEM key
 demo/receipts/        the SIWQ admission receipts
 demo/features.json    the extra rails: keys, envelopes, receipts, kiosk — with their tx hashes

@@ -1,6 +1,6 @@
 # Evidence — what `qorechain-diana` actually recorded
 
-Generated 2026-11-27 13:50 UTC by `python -m qorepass.cli evidence` from the chain itself. EVM chain id 9800. Open any hash at https://explore.qore.network/tx/<hash> with the explorer switched to **Testnet**.
+Generated 2026-11-30 23:11 UTC by `python -m qorepass.cli evidence` from the chain itself. EVM chain id 9800. Open any hash at https://explore.qore.network/tx/<hash> with the explorer switched to **Testnet**.
 
 ## The contract
 
@@ -13,7 +13,7 @@ Generated 2026-11-27 13:50 UTC by `python -m qorepass.cli evidence` from the cha
 | role | native | EVM | QOR | ML-DSA-87 key on chain |
 | --- | --- | --- | ---: | :---: |
 | organizer (venue / admin) | `qor1m6x0am3atrl4lwyfvgnjn7m3gr20fnvqlktd3n` | `0xdE8cfeeE3D58FF5FB889622729fb7140D4F4CD80` | 12.465 | yes |
-| issuer (issuer) | `qor17as3g4qd04j8tveveqafzwxrqlg6gl257cy3xx` | `0xf76114540D7D6475B32cc83A9138C307D1a47d54` | 13.146 | yes |
+| issuer (issuer) | `qor17as3g4qd04j8tveveqafzwxrqlg6gl257cy3xx` | `0xf76114540D7D6475B32cc83A9138C307D1a47d54` | 12.426 | yes |
 
 The demo holders (attendees) have no QoreChain account at all: a pass binds an
 ML-DSA-87 **public key**, so an attendee needs a key, not a wallet, and the
@@ -23,7 +23,7 @@ venue pays the gas for the check-in.
 
 - issuer pubkey hash on chain: `0x76d0b988b0633d656d122dfd2f49d53358e9a34685abc8fd08b608f0256a9613`
 - issuer ML-DSA-87 key registered for the account: **True**, 2592 bytes
-- registered at 2026-11-26 21:09 UTC, active **True**, passes issued **5**, approval nonce **6**
+- registered at 2026-11-26 21:09 UTC, active **True**, passes issued **10**, approval nonce **11**
 - name hash `0xa8e8a0012b697772b4c7a911fd1fda4e…`
 
 ## Passes
@@ -31,10 +31,15 @@ venue pays the gas for the check-in.
 | pass | holder | event | valid until | state on chain | checked in |
 | --- | --- | --- | --- | --- | --- |
 | `ada-1` | ada | QoreChain Demo Day | 2026-12-03 21:09 UTC | **CHECKED_IN** | 2026-11-26 21:10 UTC |
+| `ada-2` | ada | QoreChain Demo Day | 2027-02-28 23:08 UTC | **VALID** | — |
 | `boram-1` | boram | QoreChain Demo Day | 2026-12-03 21:10 UTC | **REVOKED** | — |
+| `boram-2` | boram | QoreChain Demo Day | 2027-02-28 23:08 UTC | **VALID** | — |
 | `chen-1` | chen | QoreChain Demo Day | 2026-12-03 21:10 UTC | **CHECKED_IN** | 2026-11-26 21:11 UTC |
+| `chen-2` | chen | QoreChain Demo Day | 2027-02-28 23:08 UTC | **VALID** | — |
 | `dara-1` | dara | QoreChain Demo Day | 2026-12-04 13:44 UTC | **CHECKED_IN** | 2026-11-27 13:44 UTC |
+| `dara-2` | dara | QoreChain Demo Day | 2027-02-28 23:09 UTC | **VALID** | — |
 | `eun-1` | eun | QoreChain Demo Day | 2026-12-04 13:46 UTC | **VALID** | — |
+| `eun-2` | eun | QoreChain Demo Day | 2027-02-28 23:09 UTC | **VALID** | — |
 
 ## Transactions
 
@@ -74,6 +79,13 @@ venue pays the gas for the check-in.
 | 32 | issue | issuer | ok | [`0x1ad7e80c3b46c66d56…`](https://explore.qore.network/tx/0x1ad7e80c3b46c66d568fb66c4a7a463d5ed7b65930f6fb231ad434d68a66edc4) | QoreChain Demo Day · nonce 5 · sig 4627B |
 | 33 | anchor-receipts | organizer | ok | [`A278B480CBC5069ECB21…`](https://explore.qore.network/tx/A278B480CBC5069ECB212FA278C56120EBED2F92C03453ED436BAED1E243A653) | qorepass:receipts:v1:e8926fd959e82277b15392895e6901f49bed5ed2 |
 | 34 | anchor-seal | issuer | ok | [`E9A93CDA5593EBEA4B48…`](https://explore.qore.network/tx/E9A93CDA5593EBEA4B4804148DBEEAAB444229F1070CE54D4772CC8A52C7B953) | qorepass:seal:v1:9de43ba5e7e012c4f141415ed7327cba8f0e381f |
+| 35 | open-window | issuer | — | [`8B8D387B99C8FC71E498…`](https://explore.qore.network/tx/8B8D387B99C8FC71E498A74E5E9042A5B057C3A8C0F27F4373F1690EA7EA068E) | blocks=3000 txs=8 targets=['0x312845b8256cafe2ecc8be7addf54f83a836a88b'] |
+| 36 | issue | issuer | ok | [`0xe248c8575e3ea57bc0…`](https://explore.qore.network/tx/0xe248c8575e3ea57bc0a8302bde532ed2b711e839aa9f04a1cccb0c46a3bb7b9a) | QoreChain Demo Day · nonce 6 · sig 4627B |
+| 37 | issue | issuer | ok | [`0x72d8abf65a3fda8f98…`](https://explore.qore.network/tx/0x72d8abf65a3fda8f987e06d28aaf9a09799ae40bb0176df5429f6d951035ed1a) | QoreChain Demo Day · nonce 7 · sig 4627B |
+| 38 | issue | issuer | ok | [`0x0f22b1f575ada98d1f…`](https://explore.qore.network/tx/0x0f22b1f575ada98d1f71d63ccd90c6ea0f20dea5d23f37d7e97e44c2134d3ba5) | QoreChain Demo Day · nonce 8 · sig 4627B |
+| 39 | issue | issuer | ok | [`0xc663f7e6bd987096c0…`](https://explore.qore.network/tx/0xc663f7e6bd987096c09281b94f6b34cb49ebd752348c215686b258fa477259d6) | QoreChain Demo Day · nonce 9 · sig 4627B |
+| 40 | issue | issuer | ok | [`0x02a2f8991e97860c85…`](https://explore.qore.network/tx/0x02a2f8991e97860c8569971fa013f9a90ba2270b2e36d3b1bf224dc3f1e1da4d) | QoreChain Demo Day · nonce 10 · sig 4627B |
+| 41 | anchor-seal | issuer | ok | [`9D36FC0D50F1B9D544C0…`](https://explore.qore.network/tx/9D36FC0D50F1B9D544C094F1247B50BFF27F95981E449F8F8438CD87FD6CD95E) | qorepass:seal:v1:50d63b1d7d00a486cb0ca396ba40be94849eac6f |
 
 ## Refusals, on chain
 
@@ -93,7 +105,7 @@ Added after the first submission; each one is a transaction, not a sentence.
 | Rail | What it establishes | Evidence |
 | --- | --- | --- |
 | **QoreSeal** (ML-KEM key) | the issuer's ML-KEM-1024 key is on chain, so the archive can be sealed to it | [`5E0F76BFB5F8149F7553…`](https://explore.qore.network/tx/5E0F76BFB5F8149F7553C7F8B85E8F1E1A5C66B335118AA72941C3D4EC44A6AD) · 1568B · mlkem1024 |
-| **QoreSeal** (issuance archive) | 5 pass documents sealed into one 72602-byte envelope; only its digest is on chain | [`E9A93CDA5593EBEA4B48…`](https://explore.qore.network/tx/E9A93CDA5593EBEA4B4804148DBEEAAB444229F1070CE54D4772CC8A52C7B953) · `qorepass:seal:v1:9de43ba5e7e012c4f141415ed7327cba8f0e381f` |
+| **QoreSeal** (issuance archive) | 10 pass documents sealed into one 143240-byte envelope; only its digest is on chain | [`9D36FC0D50F1B9D544C0…`](https://explore.qore.network/tx/9D36FC0D50F1B9D544C094F1247B50BFF27F95981E449F8F8438CD87FD6CD95E) · `qorepass:seal:v1:50d63b1d7d00a486cb0ca396ba40be94849eac6f` |
 | **QoreSign / SIWQ** (check-in receipts) | 3 admission receipts, each a SIWQ message signed by the venue's hybrid key and verified against its on-chain ML-DSA-87 key | [`A278B480CBC5069ECB21…`](https://explore.qore.network/tx/A278B480CBC5069ECB212FA278C56120EBED2F92C03453ED436BAED1E243A653) · `qorepass:receipts:v1:e8926fd959e82277b15392895e6901f49bed5ed2` |
 | **Smart account** (kiosk key) | an Ed25519 key linked to the venue account with `evm` allowed on exactly one call: `checkIn` on the registry | [`916AA28DFE3A2EEEB1F1…`](https://explore.qore.network/tx/916AA28DFE3A2EEEB1F17D35F0819105908603B378268DB6CD9FC0008A9A9E4C) |
 | **Smart account** (check-in through it) | `dara-1` admitted by the kiosk key through `MsgExecuteEVM`; a relayer paid the fee | [`E468443E6D232967B130…`](https://explore.qore.network/tx/E468443E6D232967B130DF76DBAA054133103ACA96E82FA5F48344961A5EC35F) · auth nonce 0 |

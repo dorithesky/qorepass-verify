@@ -78,9 +78,9 @@ const TONE = ["unknown", "valid", "checkedin", "expired", "revoked"] as const;
 
 const EXAMPLES: { label: string; id: `0x${string}`; note: string }[] = [
   {
-    label: "ada-1",
-    id: "0x1e5e5573eea8932933092fc636f163b54075026ab0bc470ec42dad24055e53ca",
-    note: "issued, not yet checked in",
+    label: "ada-2",
+    id: "0x31b9e78bdb31e3616ef91ff0836f27ce8b42324f953742cf8e1cd96563f0cc39",
+    note: "re-issued 2026-11-30, valid until 2027-02-28",
   },
   {
     label: "chen-1",

@@ -7,5 +7,14 @@
     "plaintext_sha256": "3419c1def64d7176c3da5f73bc8812bcb5f90a401b3712c87a83a64a9e3771a9",
     "entries": 5,
     "memo_commitment": "qorepass:seal:v1:9de43ba5e7e012c4f141415ed7327cba8f0e381f"
+  },
+  {
+    "batch_id": "issuance-20261130T230928Z",
+    "envelope": "demo/sealed/issuance-20261130T230928Z.sealed",
+    "envelope_sha256": "50d63b1d7d00a486cb0ca396ba40be94849eac6f3ce6b8afe7df96aef97a99f5",
+    "envelope_len": 143240,
+    "plaintext_sha256": "441cfc6573f01c33327af46f5cafcfaab467879abb41f39804c298edd1e3f106",
+    "entries": 10,
+    "memo_commitment": "qorepass:seal:v1:50d63b1d7d00a486cb0ca396ba40be94849eac6f"
   }
 ]

@@ -43,8 +43,9 @@ produced, what the human decided, and the mistakes the model made along the way.
   explainer.
 - The dashboard, the cover image and the demo video, all rendered from the real
   transaction hashes and the real pass documents.
-- The testnet run itself: 34 transactions on `qorechain-diana`, including the
-  six refusals that the README quotes.
+- The testnet run itself: 41 transactions on `qorechain-diana`, including the
+  six refusals that the README quotes, and the five passes re-issued on
+  2026-11-30 with a 90-day window.
 
 ## What the human decided
 

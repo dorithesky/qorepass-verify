@@ -132,13 +132,16 @@
         <button id="go">Verify</button>
       </div>
       <div class="examples">
-        <button class="chip" data-pass="0x1e5e5573eea8932933092fc636f163b54075026ab0bc470ec42dad24055e53ca">ada-1 · checked in</button>
-        <button class="chip" data-pass="0x81f49c48cfe419ce8fe60982c059d3e02817ef44109a364eefcfdb70c7081c27">boram-1 · revoked</button>
-        <button class="chip" data-pass="0xcc1fb73a375a757e4c8b331ef5dc60cbe4cad43e94eb00c8aa53d0de49875035">chen-1 · checked in</button>
-        <button class="chip" data-pass="0xb6a98c04b0bc7b2f8a7c8e389993fd67aa42450b83fe3bc72e71f8b3eddc7a97">dara-1 · kiosk check-in</button>
-        <button class="chip" data-pass="0xc59b32734ca22c7e4b1d0677ea71e0c93b4ea03e3212724700b7badd3c11cc09">eun-1 · valid</button>
+        <button class="chip" data-pass="0x31b9e78bdb31e3616ef91ff0836f27ce8b42324f953742cf8e1cd96563f0cc39">ada-2 · valid</button>
+        <button class="chip" data-pass="0x8890fda772417f71d623ea818a668358c78b5643c81edbe572df28aa54813a6f">boram-2 · valid</button>
+        <button class="chip" data-pass="0xffc849310ed295dc679f5b1d43cb47a8b21fe223d6ae0c743e21d07b9391b0e4">chen-2 · valid</button>
+        <button class="chip" data-pass="0x7a4774d52181d90da131607010f02526a773f7811980b1c6e3aec7f1f4698cbe">dara-2 · valid</button>
+        <button class="chip" data-pass="0xa0139bfff72e685496ec046f7b2eeeac459963229868ae80c7d2fa2c62505d16">eun-2 · valid</button>
+        <button class="chip" data-pass="0x1e5e5573eea8932933092fc636f163b54075026ab0bc470ec42dad24055e53ca">ada-1 · checked in (batch 1)</button>
+        <button class="chip" data-pass="0x81f49c48cfe419ce8fe60982c059d3e02817ef44109a364eefcfdb70c7081c27">boram-1 · revoked (batch 1)</button>
+        <button class="chip" data-pass="0xc59b32734ca22c7e4b1d0677ea71e0c93b4ea03e3212724700b7badd3c11cc09">eun-1 · window closed (batch 1)</button>
       </div>
-      <p class="hint">The five demo passes were issued on 2026-11-26, with a validity window that ends on 2026-12-04. What each button shows is the registry's own answer at the moment you press it, so a pass past its window reads <b>EXPIRED</b> — the contract refusing an expired pass, which is the behaviour, not a page error.</p>
+      <p class="hint">Two batches. The five <b>valid</b> passes were issued on 2026-11-30 with a 90-day window that ends on 2027-02-28. The first batch was issued on 2026-11-26 with the CLI's default 7-day window, which closed on 2026-12-04: <b>ada-1</b> and <b>chen-1</b> stay <b>CHECKED_IN</b> and <b>boram-1</b> was revoked, while an unadmitted first-batch pass (<b>eun-1</b>) reads <b>EXPIRED</b> from 2026-12-05 — the contract refusing an expired pass, which is the behaviour, not a page error. What each button shows is the registry's own answer at the moment you press it.</p>
       <div class="err" id="err"></div>
 
       <article class="pass" id="passCard">
