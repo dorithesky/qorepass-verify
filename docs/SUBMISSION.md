@@ -27,7 +27,7 @@ python verify.py        # 27 checks, read-only, ~30 s
 ```
 
 `verify.py` compares the deployed bytecode with `contracts/out`, replays all 34
-journal entries against the chain (15 EVM + 19 native), reproduces five
+journal entries against the chain (15 EVM + 19 native), reproduces four
 refusals with `eth_call`, verifies every pass document's 4627-byte ML-DSA-87
 signature offline, checks the sealed archive against its anchor memo, verifies
 the three SIWQ receipts against the venue's on-chain key, and reads the kiosk
@@ -41,7 +41,7 @@ signed.
 | Kits | 1 verified (SDK) + 1 declared (create-qorechain-dapp) | 7 used: SDK, create-qorechain-dapp, QoreX, **QoreSeal**, **QoreSign**, **MCP**, **QoreScan** |
 | Features verified on chain | 3 | 6 (+ QoreSeal key & archive, smart-account kiosk key, SIWQ receipts, MCP reads, QoreScan inventory) |
 | Passes | 3 | 5 (`dara-1` admitted through the kiosk key, `eun-1` valid) |
-| Tests | 28 | 46 + 7 invariants, 100% lines/statements/branches/functions |
+| Tests | 28 | 47 + 7 invariants, 100% lines/statements/branches/functions |
 | Re-verification | none | `verify.py` 27/27, daily in GitHub Actions |
 | Compliance | none | CBOM + DORA RTS Art. 6 + NIS2 roadmap mappings |
 

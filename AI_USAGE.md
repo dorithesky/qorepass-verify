@@ -17,7 +17,7 @@ produced, what the human decided, and the mistakes the model made along the way.
    holder key hash) and only then wrote the contract. The rules exist because
    the attack it had to answer — an attacker who has the classical key — was
    stated before any Solidity existed.
-3. **Tests before the chain.** 28 Foundry tests with the two QoreChain
+3. **Tests before the chain.** Foundry tests, with the two QoreChain
    precompiles etched as mocks, so the logic (nonces, state transitions, key
    binding, replay) was exercised without spending a transaction. Only then did
    the agent touch the testnet.
@@ -37,14 +37,14 @@ produced, what the human decided, and the mistakes the model made along the way.
 
 ## What the AI did
 
-- The Solidity contract, the precompile mocks, and all 28 tests.
+- The Solidity contract, the precompile mocks, and all 47 tests.
 - The Python package: hybrid-signed native transactions, EVM windows, PQC key
   registration, pass documents, the CLI, the evidence generator, the refusal
   explainer.
 - The dashboard, the cover image and the demo video, all rendered from the real
   transaction hashes and the real pass documents.
-- The testnet run itself: 22 transactions on `qorechain-diana`, including the
-  five refusals that the README quotes.
+- The testnet run itself: 34 transactions on `qorechain-diana`, including the
+  six refusals that the README quotes.
 
 ## What the human decided
 
