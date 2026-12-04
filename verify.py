@@ -36,6 +36,7 @@ import base64
 import hashlib
 import json
 import sys
+import time
 from pathlib import Path
 from typing import Any, Callable
 
@@ -371,13 +372,17 @@ def main() -> int:
         raw = view(P.SEL_ISSUER_NONCE, ["address"], [issuer_evm])
         nonce = abi_decode(["uint32"], raw)[0]
         doc = docs["chen-1"]
+        # The forged call has to reach the signature gate, so its validity window
+        # must be open now. Copying a demo document's validUntil would let that
+        # timestamp expire and turn this check into a ValidityTooShort failure.
+        valid_until = int(time.time()) + 86400 * 365  # well ahead, under MAX_VALIDITY (3650 days)
         data = P.calldata_issue_pass(
             P.new_pass_id(),
             "0x" + "00" * 20,
             bytes.fromhex(doc.event_id[2:]),
             bytes.fromhex(doc.meta_hash[2:]),
             bytes.fromhex(doc.holder_key_hash[2:]),
-            doc.valid_until,
+            valid_until,
             b"\x00" * 4627,
         )
         got = revert_of(data, issuer_evm)
