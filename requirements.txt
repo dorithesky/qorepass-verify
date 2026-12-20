@@ -7,7 +7,10 @@ httpx>=0.27.0
 # QoreSeal — the sealed issuance archive (qorepass/sealing.py)
 qorechain-qoreseal>=0.1.0
 # QoreSign — Sign-In-With-QoreChain admission receipts (qorepass/receipts.py)
-qorechain-qoresign>=0.2.0
+# Pinned below 0.3.0: 0.3.0 made the SIWQ verifier refuse any URI whose host differs from
+# the domain. The signed testnet receipts in demo/receipts/ carry the immutable URI
+# qorechain:qorepass.venue, so 0.3.x rejects the historical signatures with SIWQ_DOMAIN_MISMATCH.
+qorechain-qoresign>=0.2.0,<0.3.0
 # QoreChain MCP — read-only registry queries (qorepass/mcpread.py)
 qorechain-mcp>=0.1.1
 # QoreScan — the CycloneDX CBOM and the DORA / NIS2 reports (docs/)
